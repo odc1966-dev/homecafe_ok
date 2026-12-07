@@ -3,7 +3,7 @@
 // 이미지: image 칸에 images/파일명, imageCredit·imageSource 에 출처를 적는다. 비어 있으면 그림 대신 색 카드가 나온다.
 
 const SITE = {
-  title: "홈카페 원두 기록",
+  title: "homecafe_ok 원두 기록",
   instagram: "https://www.instagram.com/homecafe_ok/",
   instagramId: "@homecafe_ok",
 };
