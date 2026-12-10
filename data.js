@@ -17,6 +17,7 @@ const RECIPE_BASE = {
     dose: "20g",
     temp: "93℃",
     water: "200ml (얼음 잔에)",
+    totalTime: "약 2:00~2:30",
     steps: [
       ["0:00", "40g · 40초 뜸 들이기"],
       ["0:40", "60g (누적 100g)"],
@@ -32,6 +33,7 @@ const RECIPE_BASE = {
     dose: "20g",
     temp: "94℃",
     water: "300ml",
+    totalTime: "2:45",
     steps: [
       ["준비", "뜨거운 물로 린싱해 필터 밀착"],
       ["0:00", "30g · 30초 뜸 들이기"],
@@ -46,6 +48,7 @@ const RECIPE_BASE = {
     dose: "14g",
     temp: "94℃",
     water: "240g",
+    totalTime: "2:30",
     steps: [
       ["0:00", "60g · 40초 뜸 들이기"],
       ["0:40", "60g (누적 120g)"],

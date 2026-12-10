@@ -285,8 +285,14 @@
     return `<dl class="info">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
   }
 
+  function ratioOf(r) {
+    const d = parseFloat(r.dose), w = parseFloat(r.water);
+    if (!d || !w) return "";
+    return "1:" + Math.round(w / d);
+  }
+
   function recipeBlock(r) {
-    const specs = [["드리퍼", r.dripper], ["그라인더", r.grinder], ["원두", r.dose], ["물 온도", r.temp], ["물", r.water]]
+    const specs = [["드리퍼", r.dripper], ["그라인더", r.grinder], ["원두", r.dose], ["물 온도", r.temp], ["물", r.water], ["비율", ratioOf(r)], ["총 시간", r.totalTime]]
       .filter(s => s[1]).map(([k, v]) => `<span>${k} <b>${esc(v)}</b></span>`).join("");
     return `<div class="recipe">
       <div class="recipe-top"><span class="tag ${r.type.toLowerCase()}">${r.type}</span><b>${esc(r.name)}</b>
