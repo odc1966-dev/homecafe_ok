@@ -70,6 +70,7 @@ const BEANS = [
     process: "써멀 쇼크 · 효모 발효 (Thermal Shock & Yeast Fermentation)",
     notes: ["딸기", "딸기차"],
     dates: ["2026-12-07"],
+    reels: [{ url: "https://www.instagram.com/homecafe_ok/reel/DguYTo9vNDG/", label: "12/7 ICE" }],
     recipes: [{ base: "4664ice", grinder: "스타시커 E55 125클릭" }],
     review: "진짜 딸기에이드 같은 딸기의 단맛이었어요. 서양 딸기보다는 한국의 금실딸기처럼 단맛과 향이 진해서, 아이스로 마시니 딸기에이드처럼 느껴졌어요.",
   },
@@ -476,6 +477,7 @@ const BEANS = [
     process: "내추럴",
     notes: ["라즈베리", "적포도", "배", "사탕수수"],
     dates: ["2026-10-31"],
+    reels: [{ url: "https://www.instagram.com/homecafe_ok/reel/DfJcpnzS-C6/", label: "10/31 HOT" }],
     recipes: [{
       base: "10pour", temp: "96℃",
       steps: [["0:00", "30g · 30초 뜸 들이기"], ["0:30~", "15초 간격으로 30g씩 추가 (총 10회)"], ["2:45", "추출 마무리"]],
