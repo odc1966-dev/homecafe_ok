@@ -185,6 +185,7 @@ const BEANS = [
     notes: ["딸기", "딸기차", "라즈베리", "자두", "머스캣"],
     description: "산미 ●●●○○ · 바디감 ●●●○○ · 발효도 ●●○○○. 언스페셜티 11월 스몰월픽 원두.",
     dates: ["2026-12-01"],
+    reels: [{ url: "https://www.instagram.com/homecafe_ok/reel/DgzOj8xyTzY/", label: "12/11 ICE" }],
     recipes: [{ base: "4664ice", grinder: "스타시커 E55 125클릭" }],
     review: "딸기향이 은은하게 잘 느껴지는 원두였어요. 강하거나 자극적이지 않고 차처럼 편안하게 마실 수 있어서 좋았어요.",
   },
