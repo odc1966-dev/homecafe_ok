@@ -61,6 +61,24 @@ const RECIPE_BASE = {
 
 const BEANS = [
   {
+    id: "seobu-mulugeta-muntasha",
+    image: "images/seobu-mulugeta-muntasha.svg",
+    imageCredit: "제공 사진 (@homecafe_ok)",
+    roastery: "서부커피로스터스",
+    roasteryEn: "seobu coffee roasters",
+    name: "에티오피아 시다마 아르베고나 물루게타 문타샤 워시드",
+    nameEn: "Ethiopia Sidama Arbegona Mulugeta Muntasha Washed",
+    country: "에티오피아",
+    region: "Sidama, Arbegona",
+    process: "워시드",
+    notes: ["재스민", "복숭아", "얼그레이"],
+    description: "서부커피 에티오피아 4종 시리즈 원두. 로스팅 2026-11-17.",
+    dates: ["2026-12-13"],
+    reels: [{ url: "https://www.instagram.com/homecafe_ok/reel/Dg4DBHSSPpX/", label: "12/13 HOT" }],
+    recipes: [{ base: "10pour" }],
+    review: "과일보다는 꽃향기 위주의 느낌이 강했어요. 재스민 향이 쭉 이어지면서 후미에 복숭아와 얼그레이 향이 나타나고, 마지막에 단맛까지 이어져서 아주 맛있었어요.",
+  },
+  {
     id: "lazymoment-strawberrycandy",
     image: "images/lazymoment-strawberrycandy.jpg",
     imageCredit: "직접 촬영 (@homecafe_ok)",
