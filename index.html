@@ -4,190 +4,218 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>homecafe_ok 원두 아카이브</title>
-<meta name="description" content="@homecafe_ok 홈카페 릴스에서 소개한 스페셜티 원두를 마실 때 떠오른 색과 핸드드립 레시피로 남긴 기록">
+<meta name="description" content="@homecafe_ok 홈카페 릴스에서 소개한 스페셜티 원두와 직접 내려 마신 핸드드립 레시피 기록">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="homecafe_ok 원두 아카이브">
-<meta property="og:description" content="직접 내려 마신 원두를, 떠오른 색과 핸드드립 레시피로 남긴 기록">
+<meta property="og:description" content="직접 내려 마신 스페셜티 원두와 핸드드립 레시피를 모았어요">
 <meta property="og:url" content="https://homecafe-ok.pages.dev/">
 <meta property="og:image" content="https://homecafe-ok.pages.dev/images/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f2ea">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Pretendard Web"; font-weight: 400; font-display: swap; src: url("fonts/Pretendard-Regular.subset.woff2") format("woff2"); }
   @font-face { font-family: "Pretendard Web"; font-weight: 700; font-display: swap; src: url("fonts/Pretendard-Bold.subset.woff2") format("woff2"); }
-  :root { --ink: #1d1a1b; --soft: #625b5d; --line: #dedada; --mute: #f2f0f0; }
-  * { box-sizing: border-box; min-width: 0; }
+  :root {
+    --bg: #f7f2ea;
+    --paper: #fffdf9;
+    --ink: #2b211a;
+    --ink-soft: #6b5a4c;
+    --line: #e6dccf;
+    --accent: #8a4b2a;
+    --accent-soft: #f1e2d6;
+    --ice: #2f6f8f;
+    --ice-soft: #e1eef4;
+    --hot: #b1442c;
+    --hot-soft: #f7e0d9;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: #fff; color: var(--ink); line-height: 1.6; word-break: keep-all;
-    font-family: "Pretendard Web", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard Web", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.6; word-break: keep-all;
   }
   body:has(dialog[open]) { overflow: hidden; }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-  /* 머리글: 원두 하나가 세로줄 하나 */
-  header.site { padding: 36px 0 18px; }
-  header.site h1 { margin: 0; font-size: clamp(25px, 4vw, 40px); line-height: 1.25; letter-spacing: -.02em; }
-  header.site p { margin: 4px 0 0; color: var(--soft); }
-  .strip { display: flex; height: clamp(96px, 24vw, 250px); }
-  .strip button { flex: 1; border: 0; padding: 0; background: none; display: flex; transition: flex .2s; }
-  .strip button:hover { flex: 2.4; }
-  .strip-note { margin: 8px 0 16px; font-size: 14px; color: var(--soft); }
+  header.site { padding: 26px 0 8px; }
+  header.site h1 { margin: 0; font-size: clamp(22px, 3.4vw, 32px); line-height: 1.3; letter-spacing: -0.02em; }
+  header.site p { margin: 2px 0 0; color: var(--ink-soft); font-size: 15px; }
 
-  /* 색 층: 위가 첫맛, 아래가 후미 */
-  .layers { display: flex; flex-direction: column; width: 100%; height: 100%; }
-  .layers i { flex: 1; display: block; }
-  .layers i:first-child { flex: 1.7; }
-  .blank { background: repeating-linear-gradient(45deg, #efeded 0 6px, #dcd8d8 6px 12px); }
-
-  .toolbar { position: sticky; top: 0; z-index: 5; background: #fff; border-block: 1px solid var(--line); }
-  .bar { display: flex; gap: 8px; align-items: center; padding-block: 8px; }
-  .chips { display: flex; gap: 6px; overflow-x: auto; flex: 1; scrollbar-width: none; padding: 3px; margin: -3px; }
-  .chips::-webkit-scrollbar { display: none; }
-  .btn {
-    flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 13px;
-    border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 15px; white-space: nowrap;
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .toolbar .wrap { display: flex; gap: 10px; align-items: center; }
+  .seg { flex: none; display: inline-flex; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+  .seg button {
+    border: 0; background: none; font: inherit; font-size: 15px; padding: 0 14px; border-radius: 999px;
+    color: var(--ink-soft); cursor: pointer; min-height: 42px; white-space: nowrap;
   }
-  .btn i { width: 13px; height: 13px; border-radius: 3px; }
-  .btn[aria-pressed="true"], .btn[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .panel { display: none; flex-wrap: wrap; gap: 8px 18px; padding-bottom: 10px; }
-  .panel.open { display: flex; }
-  .seg { display: flex; gap: 6px; }
-  .panel input {
-    flex: 1 1 240px; font: inherit; font-size: 16px; min-height: 44px; padding: 0 13px;
-    border: 1px solid #8f8789; border-radius: 6px; background: #fff; color: var(--ink);
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .search { flex: 1; min-width: 0; }
+  .search input {
+    width: 100%; font: inherit; font-size: 16px; padding: 0 16px; min-height: 48px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink);
   }
+  .find { display: none; }
+  .found { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 15px; color: var(--ink-soft); }
+  .found button { border: 0; background: none; font: inherit; color: var(--accent); min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-  main { padding: 6px 0 70px; }
-  .sub { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--soft); }
-  .sub button { min-height: 44px; border: 0; background: none; padding: 0 0 0 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
-  .group > h2 { font-size: 22px; margin: 26px 0 12px; line-height: 1.35; }
-  .group > h2 small { font-size: 15px; color: var(--soft); font-weight: 400; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 34px 20px; align-items: start; }
-  .card { border: 0; background: none; padding: 0; text-align: left; display: block; width: 100%; }
-  .art { display: block; position: relative; aspect-ratio: 1; margin-bottom: 10px; overflow: hidden; background: var(--mute); }
-  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .art .layers i { transition: flex .25s; }
-  .card:hover .layers i:first-child { flex: 2.6; }
-  .type { position: absolute; right: 0; bottom: 0; background: #fff; padding: 2px 8px; font-size: 13px; font-weight: 700; }
-  .card small, .card em { display: block; font-size: 14px; line-height: 1.45; color: var(--soft); font-style: normal; }
-  .card b { display: block; font-size: 17px; line-height: 1.35; margin: 1px 0 3px; }
-  .empty { padding: 60px 0; text-align: center; color: var(--soft); }
-  .empty .btn { color: var(--ink); margin-top: 12px; }
+  main.wrap { padding-top: 18px; padding-bottom: 60px; }
+  .group { margin-top: 24px; }
+  .group:first-child { margin-top: 0; }
+  .group > h2 {
+    font-size: 20px; margin: 0 0 12px; display: flex; align-items: baseline; gap: 8px;
+  }
+  .group > h2 small { font-size: 14px; color: var(--ink-soft); font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 
-  /* 상세 */
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer; display: flex; flex-direction: column; text-align: left;
+    font: inherit; color: inherit; padding: 0; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(60,40,20,.10); }
+  .thumb { aspect-ratio: 1; background: var(--accent-soft); position: relative; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 글이 많은 안내 그림이라 목록에서는 봉투 쪽만 크게 보여 준다 */
+  .card img[src*="libre-saebyeokbit"] { transform: scale(2); transform-origin: 50% 12%; }
+  .ph {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 14px; color: #fff;
+  }
+  .ph .ph-roastery { font-size: 13px; opacity: .9; }
+  .ph .ph-name { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  /* 컵노트 색 막대: 옆에 적힌 컵노트와 같은 순서로 위에서 아래로 번진다 */
+  .card-body { padding: 14px; display: grid; grid-template-columns: 7px minmax(0, 1fr); gap: 11px; flex: 1; }
+  .tone { border-radius: 4px; background: var(--line); }
+  .card-text { display: flex; flex-direction: column; gap: 5px; }
+  .card-roastery { font-size: 13px; color: var(--ink-soft); }
+  .card-name { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .tag.ice { background: var(--ice-soft); color: var(--ice); }
+  .tag.hot { background: var(--hot-soft); color: var(--hot); }
+  .tag.plain { background: #efe9e1; color: var(--ink-soft); }
+  .notes-line { font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+
+  .empty { text-align: center; color: var(--ink-soft); padding: 60px 0; }
+
   dialog {
-    border: 0; padding: 0; width: min(920px, calc(100% - 40px)); max-width: none; max-height: calc(100dvh - 40px);
-    background: #fff; color: var(--ink); overscroll-behavior: contain;
+    border: 0; padding: 0; border-radius: 18px; width: min(760px, calc(100% - 24px));
+    max-height: calc(100% - 32px); background: var(--paper); color: var(--ink);
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
   }
-  dialog::backdrop { background: rgba(29, 26, 27, .6); }
-  .d-back {
-    position: sticky; top: 0; z-index: 3; width: 100%; min-height: 50px; border: 0; border-bottom: 1px solid var(--line);
-    background: #fff; padding: 0 20px; text-align: left; font-weight: 700;
+  dialog::backdrop { background: rgba(30,20,10,.45); }
+  .d-head { position: relative; }
+  /* 상세 화면: 사진을 자르지 않고 전체를 보여 준다 */
+  .d-head .thumb { aspect-ratio: auto; background: #f3ede4; display: flex; justify-content: center; align-items: center; }
+  .d-head .thumb:has(.ph) { aspect-ratio: 16 / 9; }
+  .d-head .thumb img { width: auto; height: auto; max-width: 100%; max-height: min(62vh, 560px); object-fit: contain; }
+  .d-close {
+    position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 22px; cursor: pointer; line-height: 1;
   }
-  .d-back:focus-visible { outline-offset: -3px; }
-  .d-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
-  .tones { display: flex; flex-direction: column; position: sticky; top: 50px; align-self: start; height: calc(100dvh - 142px); }
-  .tones div { flex: 1; display: flex; align-items: center; padding: 10px 20px; font-size: 18px; font-weight: 700; line-height: 1.3; }
-  .tones div:first-child { flex: 1.7; font-size: 27px; }
-  .tones .blank { font-size: 18px; }
-  .d-body { padding: 22px 26px 30px; }
-  .d-body h2 { margin: 2px 0 0; font-size: 25px; line-height: 1.32; letter-spacing: -.01em; }
-  .d-body h3 { font-size: 17px; margin: 28px 0 8px; }
-  .muted { color: var(--soft); font-size: 14px; margin: 0; }
-  .say { margin: 16px 0 0; font-size: 18px; line-height: 1.65; }
-  .say small { display: block; font-size: 14px; color: var(--soft); }
-  .recipe + .recipe { margin-top: 26px; }
-  .recipe h4 { margin: 0 0 10px; font-size: 16px; }
-  .recipe h4 span { font-weight: 400; color: var(--soft); font-size: 14px; }
-  .spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 10px 8px; margin: 0 0 10px; }
-  .spec div { border-top: 2px solid var(--ink); padding-top: 5px; }
-  .spec dt { font-size: 13px; color: var(--soft); }
-  .spec dd { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
-  .steps { list-style: none; margin: 12px 0 0; padding: 0; }
-  .steps li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; align-items: center; margin: 6px 0; font-size: 15px; }
-  .steps b { font-variant-numeric: tabular-nums; }
-  .steps span { position: relative; background: var(--mute); min-height: 34px; padding: 5px 10px; }
-  .steps span i { position: absolute; inset: 0 auto 0 0; opacity: .4; }
-  .steps span em { position: relative; font-style: normal; }
-  .info { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 5px 12px; margin: 0; font-size: 15px; }
-  .info dt { color: var(--soft); }
+  .d-body { padding: 18px 22px 26px; }
+  .d-body h2 { margin: 2px 0 0; font-size: 22px; line-height: 1.35; }
+  .d-en { color: var(--ink-soft); font-size: 14px; }
+  .d-sec { margin-top: 20px; }
+  .d-sec h3 { font-size: 15px; margin: 0 0 8px; color: var(--accent); }
+  .info { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; margin: 0; font-size: 15px; }
+  .info dt { color: var(--ink-soft); }
   .info dd { margin: 0; }
-  .photo { display: block; max-width: 100%; max-height: 520px; background: var(--mute); }
-  .share { margin-top: 20px; }
-  .reels { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 1px; background: #fff; }
+  .notes-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .notes-chips span { display: inline-flex; align-items: center; gap: 7px; background: #f4eee5; color: var(--ink); padding: 4px 12px 4px 9px; border-radius: 999px; font-size: 14px; }
+  .notes-chips i { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(43,33,26,.14); }
+  .recipe { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 10px; }
+  .recipe-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .recipe-top b { font-size: 16px; }
+  .recipe-specs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--ink-soft); margin: 8px 0; }
+  .recipe-specs span b { color: var(--ink); font-weight: 600; }
+  .steps { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .steps td { padding: 5px 0; border-top: 1px dashed var(--line); vertical-align: top; }
+  .steps td:first-child { width: 70px; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .review { background: #faf5ee; border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 10px 10px 0; margin-top: 10px; font-size: 15px; }
+  .credit { font-size: 12px; color: var(--ink-soft); margin-top: 18px; }
+  .reels { display: flex; flex-wrap: wrap; gap: 8px; }
   .reels a {
-    flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 10px;
-    background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; text-align: center;
+    display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
   }
-  .reels a:focus-visible { outline-color: #fff; outline-offset: -6px; }
+  .share { margin-top: 14px; }
+  .share button {
+    font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--paper);
+    border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 40px;
+  }
 
-  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--soft); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--ink-soft); font-size: 13px; }
   footer p { margin: 4px 0; }
 
-  @media (min-width: 900px) {
-    .panel, .panel.open { display: flex; }
-    .find { display: none; }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 14px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card-name { font-size: 14px; }
+    .ph .ph-name { font-size: 15px; }
+    .card-body { padding: 11px 10px 12px; grid-template-columns: 5px minmax(0, 1fr); gap: 9px; }
+    main.wrap { padding-top: 12px; }
+    .card-text { gap: 3px; }
+    header.site { padding: 16px 0 6px; }
+    header.site p { font-size: 14px; }
+    .toolbar .wrap { flex-wrap: wrap; gap: 6px; }
+    .seg button { padding: 0 10px; font-size: 14px; }
+    .seg .long { display: none; }
+    .find {
+      display: grid; place-items: center; margin-left: auto; width: 48px; height: 48px; padding: 0; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink);
+    }
+    .find[aria-expanded="true"] { background: var(--ink); color: #fff; }
+    .search { flex: 1 0 100%; }
+    .search:not(.open) { display: none; }
+    .d-body { padding: 16px; }
+    .info { grid-template-columns: 76px 1fr; }
   }
-  @media (max-width: 620px) {
-    .wrap { padding: 0 16px; }
-    header.site { padding: 20px 0 12px; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-    .card b { font-size: 16px; }
-    dialog { width: 100%; height: 100dvh; max-height: none; margin: 0; }
-    .d-grid { display: block; }
-    .tones { position: static; height: 250px; }
-    .tones div { padding: 6px 16px; }
-    .d-back { padding: 0 16px; }
-    .d-body { padding: 16px 16px 28px; }
-    .d-body h2 { font-size: 22px; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 359px) { .seg button { padding: 0 7px; font-size: 13px; } .find { width: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
     <h1 id="siteTitle">homecafe_ok 원두 아카이브</h1>
-    <p id="intro">직접 내려 마신 원두를, 떠오른 색으로 남긴 기록</p>
+    <p id="stats"></p>
   </div>
 </header>
-<div class="strip" id="strip" aria-hidden="true"></div>
-<div class="wrap"><p class="strip-note">세로줄 하나가 원두 하나예요. 위가 첫맛, 아래가 후미입니다.</p></div>
 
 <div class="toolbar">
   <div class="wrap">
-    <div class="bar">
-      <button class="btn find" type="button" id="find" aria-expanded="false" aria-controls="panel">검색·정렬</button>
-      <div class="chips" id="chips" role="group" aria-label="향으로 고르기"></div>
+    <div class="seg" role="group" aria-label="보기 순서">
+      <button type="button" data-view="date" aria-pressed="true">최신<span class="long">순</span></button>
+      <button type="button" data-view="roastery" aria-pressed="false">로스터리<span class="long">별</span></button>
+      <button type="button" data-view="country" aria-pressed="false">나라<span class="long">별</span></button>
     </div>
-    <div class="panel" id="panel">
-      <div class="seg" role="group" aria-label="보기 방식">
-        <button class="btn" type="button" data-view="date" aria-pressed="true">최신순</button>
-        <button class="btn" type="button" data-view="roastery" aria-pressed="false">로스터리별</button>
-        <button class="btn" type="button" data-view="country" aria-pressed="false">나라별</button>
-      </div>
-      <div class="seg" role="group" aria-label="추출 방식">
-        <button class="btn" type="button" data-type="all" aria-pressed="true">전체</button>
-        <button class="btn" type="button" data-type="HOT" aria-pressed="false">HOT</button>
-        <button class="btn" type="button" data-type="ICE" aria-pressed="false">ICE</button>
-      </div>
+    <div class="seg" role="group" aria-label="추출 방식만 보기">
+      <button type="button" data-type="HOT" aria-pressed="false">HOT</button>
+      <button type="button" data-type="ICE" aria-pressed="false">ICE</button>
+    </div>
+    <button class="find" type="button" id="find" aria-label="검색" aria-expanded="false" aria-controls="searchBox">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+    </button>
+    <div class="search" id="searchBox">
       <input id="q" type="search" placeholder="게이샤, 복숭아, 로스터리 이름" aria-label="원두 검색">
     </div>
   </div>
 </div>
 
 <main class="wrap">
-  <div class="sub"><span id="count" role="status"></span><button type="button" id="mode"></button></div>
+  <p class="found" id="found" role="status" hidden></p>
   <div id="list"></div>
 </main>
 
@@ -195,27 +223,46 @@
 
 <footer>
   <div class="wrap">
-    <p><a href="#" data-ig target="_blank" rel="noopener">@homecafe_ok 인스타그램</a></p>
     <p>개인 기록용 비상업 페이지입니다. 원두 정보는 원두 카드와 로스터리 소개를 기준으로 적었고, 시기에 따라 판매 여부·구성이 바뀔 수 있어요.</p>
-    <p>색은 시음평을 바탕으로, 시음평이 없으면 로스터리 컵노트를 바탕으로 골랐어요.</p>
-    <p>원두 사진의 저작권은 각 로스터리에 있으며, 사진마다 출처를 표기했어요. 사진 사용을 원치 않으시면 <a href="#" data-ig target="_blank" rel="noopener">인스타그램 DM</a>으로 알려 주세요. 바로 내리겠습니다.</p>
+    <p>이름 옆 색 막대는 컵노트를 색으로 옮긴 것이에요. 적힌 순서대로 위에서 아래로 이어져요.</p>
+    <p>원두 사진의 저작권은 각 로스터리에 있으며, 사진마다 출처를 표기했어요. 사진 사용을 원치 않으시면 <a id="footIg" href="#">인스타그램 DM</a>으로 알려 주세요. 바로 내리겠습니다.</p>
   </div>
 </footer>
 
 <script src="data.js"></script>
 <script>
 (function () {
-  // 향 갈래와 기본색
-  const TONES = {
-    flower: ["꽃", "#d3b3e6"], berry: ["베리·체리", "#c9234f"], stone: ["복숭아·자두", "#f6a78f"],
-    citrus: ["시트러스", "#f5921e"], trop: ["열대과일", "#ffc42e"], grape: ["포도·와인", "#5d2350"],
-    honey: ["꿀·단맛", "#d9a441"], tea: ["차·허브", "#a9b665"], nut: ["초콜릿·견과", "#5a3b2c"],
+  const COUNTRY_COLORS = {
+    "콜롬비아": ["#c0603a", "#7a2f1b"],
+    "에티오피아": ["#8f7a2e", "#4f421a"],
+    "파나마": ["#3c7f6e", "#1f4a40"],
+    "블렌드": ["#7b5a8c", "#43304e"],
   };
+  // 컵노트 → 색. 위에서부터 먼저 맞는 것을 쓴다(예: 딸기차가 딸기보다 먼저)
+  const NOTE_COLORS = [
+    [/히비스커스/, "#b8244a"], [/딸기차/, "#e8788a"], [/얼그레이|블랙티|홍차/, "#8a6a45"], [/아이스티/, "#d08a4a"], [/레몬그라스/, "#cfd455"],
+    [/레몬티/, "#e3c23c"], [/카모마일/, "#efd15e"], [/로즈마리|허브/, "#7d9a6b"], [/로즈힙/, "#d9576b"],
+    [/장미|로즈/, "#ea8fae"], [/재스민|자스민/, "#f3e3a1"], [/라벤더/, "#a98bd0"], [/흰 꽃|화이트 플로럴|아카시아|가드니아/, "#efe0bd"], [/플로럴|꽃/, "#dcb0dd"],
+    [/라즈베리/, "#cf2453"], [/블루베리/, "#4d5da6"], [/블랙커런트/, "#4a2856"], [/크랜베리/, "#c21f3a"], [/블랙 체리/, "#6a1530"], [/체리/, "#b5162f"], [/딸기/, "#e8364f"], [/베리/, "#b52358"],
+    [/망고스틴/, "#8a4a78"], [/복숭아/, "#fbab91"], [/살구/, "#f7a45a"], [/자두/, "#8e2f56"], [/리치/, "#f5b9c3"],
+    [/자몽/, "#f2705a"], [/만다린|귤/, "#f7832a"], [/오렌지/, "#f5921e"], [/레몬/, "#f5dc45"],
+    [/망고 라씨/, "#ffd07a"], [/파인애플/, "#f6d13c"], [/패션프루트/, "#efa020"], [/구아바/, "#f08a7a"], [/코코넛|요거트/, "#efe6d8"], [/망고|트로피컬/, "#ffb52e"], [/멜론/, "#b9d88a"],
+    [/청포도|머스캣/, "#a9c94f"], [/와인/, "#6b1f3a"], [/포도/, "#5f2a66"], [/^배$/, "#dbe09a"], [/콩포트/, "#a8385a"],
+    [/초콜릿|카카오/, "#5a3626"], [/견과|헤이즐넛/, "#a5774a"], [/꿀|스위트|단맛/, "#dba63f"], [/사탕수수/, "#cdb25c"],
+  ];
+  const noteColor = n => (NOTE_COLORS.find(([re]) => re.test(n)) || [])[1];
+  // 로스터리 컵노트가 없으면 시음 때 적은 맛을 쓴다
+  const notesOf = b => b.notes && b.notes.length ? b.notes : (b.layers || []).map(l => l[1]);
+  function toneBar(notes) {
+    const c = notes.map(noteColor).filter(Boolean);
+    return `<span class="tone"${c.length ? ` style="background:linear-gradient(${[c[0], ...c, c[c.length - 1]].join(",")})"` : ""}></span>`;
+  }
+
   const COUNTRY_ORDER = ["콜롬비아", "에티오피아", "파나마", "블렌드"];
-  const state = { view: "date", type: "all", tone: "all", q: "", photo: false };
+
+  const state = { view: "date", type: "all", q: "" };
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  try { state.photo = localStorage.getItem("beanMode") === "photo"; } catch (e) {}
 
   // 레시피 틀과 덮어쓰기 값을 합친다
   function resolveRecipe(r) {
@@ -224,77 +271,75 @@
     if (!r.steps && base.steps) out.steps = base.steps;
     return out;
   }
-  BEANS.forEach(b => {
-    b._recipes = (b.recipes || []).map(resolveRecipe);
-    b._types = [...new Set(b._recipes.map(r => r.type))];
-    b._layers = b.layers || [];
-  });
+  BEANS.forEach(b => { b._recipes = (b.recipes || []).map(resolveRecipe); b._types = [...new Set(b._recipes.map(r => r.type))]; });
 
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
   function fmtDate(d) { const [y, m, day] = d.split("-"); return `${y}년 ${+m}월 ${+day}일`; }
   function latest(b) { return b.dates.slice().sort().pop(); }
-  const byDate = BEANS.slice().sort((a, b) => latest(b).localeCompare(latest(a)));
-  const toneColor = l => l[2] || TONES[l[0]][1];
-  // 배경색 밝기에 맞춰 글씨색을 고른다
-  function inkOn(hex) {
-    const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
-    return .2126 * r + .7152 * g + .0722 * b > .2 ? "#1d1a1b" : "#fff";
-  }
-  function layers(b) {
-    if (!b._layers.length) return `<span class="layers blank"></span>`;
-    return `<span class="layers">${b._layers.map(l => `<i style="background:${esc(toneColor(l))}"></i>`).join("")}</span>`;
+
+  function thumb(b) {
+    if (b.image) {
+      return `<div class="thumb"><img src="${esc(b.image)}" alt="${esc(b.roastery)} ${esc(b.name)} 원두 봉투" loading="lazy"></div>`;
+    }
+    const [c1, c2] = COUNTRY_COLORS[b.country] || ["#8a6a50", "#4a3628"];
+    return `<div class="thumb"><div class="ph" style="background:linear-gradient(150deg,${c1},${c2})">
+      <div class="ph-roastery">${esc(b.roastery)}</div><div class="ph-name">${esc(b.name)}</div></div></div>`;
   }
 
   function card(b) {
-    const art = state.photo && b.image ? `<img src="${esc(b.image)}" alt="" loading="lazy">` : layers(b);
-    const notes = (b.notes && b.notes.length ? b.notes : b._layers.map(l => l[1])).slice(0, 3).join(", ");
+    const types = b._types.map(t => `<span class="tag ${t.toLowerCase()}">${t}</span>`).join("");
+    const extra = [b.country !== "블렌드" ? b.country : "블렌드", b.decaf ? "디카페인" : ""].filter(Boolean)
+      .map(t => `<span class="tag plain">${esc(t)}</span>`).join("");
+    const notes = notesOf(b).slice(0, 4);
     return `<button class="card" type="button" data-id="${esc(b.id)}">
-      <span class="art">${art}<span class="type">${b._types.map(esc).join("·")}</span></span>
-      <small>${esc(b.roastery)}</small><b>${esc(b.name)}</b>
-      <em>${esc(notes || "컵노트 기록 전")}</em></button>`;
+      ${thumb(b)}
+      <div class="card-body">${toneBar(notes)}<div class="card-text">
+        <div class="card-roastery">${esc(b.roastery)}</div>
+        <div class="card-name">${esc(b.name)}</div>
+        ${notes.length ? `<div class="notes-line">${esc(notes.join(", "))}</div>` : ""}
+        <div class="meta">${types}${extra}</div>
+      </div></div>
+    </button>`;
   }
 
   const norm = s => s.toLowerCase().replace(/자스민/g, "재스민").replace(/초콜렛/g, "초콜릿");
   function matches(b) {
     if (state.type !== "all" && !b._types.includes(state.type)) return false;
-    if (state.tone !== "all" && !b._layers.some(l => l[0] === state.tone)) return false;
     if (!state.q) return true;
-    const hay = norm([b.roastery, b.roasteryEn, b.name, b.nameEn, b.country, b.region, b.farm, b.producer, b.variety, b.process,
-      ...(b.notes || []), ...b._layers.map(l => l[1]), ...(b.blend || []), b.decaf ? "디카페인 decaf" : ""].join(" "));
+    const hay = norm([b.roastery, b.roasteryEn, b.name, b.nameEn, b.country, b.region, b.farm, b.variety, b.process,
+      b.producer, ...notesOf(b), ...(b.blend || []), b.decaf ? "디카페인 decaf" : ""].join(" "));
     return norm(state.q).split(/\s+/).every(w => hay.includes(w));
   }
 
-  function groupBy(list, key) {
-    const m = new Map();
-    list.forEach(b => { if (!m.has(b[key])) m.set(b[key], []); m.get(b[key]).push(b); });
-    return [...m.entries()];
-  }
   function render() {
     $$("[data-view]").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === state.view));
     $$("[data-type]").forEach(x => x.setAttribute("aria-pressed", x.dataset.type === state.type));
-    $$("[data-tone]").forEach(x => x.setAttribute("aria-pressed", x.dataset.tone === state.tone));
-    $("#mode").textContent = state.photo ? "색으로 보기" : "사진으로 보기";
-    const list = byDate.filter(matches);
-    const on = [state.tone !== "all" ? TONES[state.tone][0] : "", state.type !== "all" ? state.type : "", state.q ? `‘${state.q}’ 검색` : ""].filter(Boolean);
-    $("#count").textContent = [`원두 ${list.length}종`, ...on].join(" · ");
+    const list = BEANS.filter(matches);
     const el = $("#list");
-    if (!list.length) {
-      el.innerHTML = `<div class="empty">조건에 맞는 원두가 없어요.<br><button class="btn" type="button" data-reset>모든 원두 보기</button></div>`;
-      return;
+    const on = [state.type !== "all" ? state.type : "", state.q ? `‘${state.q}’ 검색` : ""].filter(Boolean);
+    $("#found").hidden = !on.length;
+    $("#found").innerHTML = `${esc(on.join(", "))} ${list.length}종 <button type="button" data-reset>모두 보기</button>`;
+    if (!list.length) { el.innerHTML = `<p class="empty">찾는 원두가 없어요. 다른 단어로 검색해 보세요.</p>`; return; }
+
+    let groups;
+    if (state.view === "roastery") {
+      const m = new Map();
+      list.forEach(b => { if (!m.has(b.roastery)) m.set(b.roastery, []); m.get(b.roastery).push(b); });
+      groups = [...m.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "ko"))
+        .map(([k, v]) => ({ title: k, sub: v[0].roasteryEn, items: v }));
+    } else if (state.view === "country") {
+      const m = new Map();
+      list.forEach(b => { if (!m.has(b.country)) m.set(b.country, []); m.get(b.country).push(b); });
+      groups = [...m.entries()].sort((a, b) => COUNTRY_ORDER.indexOf(a[0]) - COUNTRY_ORDER.indexOf(b[0]))
+        .map(([k, v]) => ({ title: k === "블렌드" ? "여러 나라 블렌드 · 기타" : k, items: v }));
+    } else {
+      groups = [{ title: "", items: list.slice().sort((a, b) => latest(b).localeCompare(latest(a))) }];
     }
-    let groups = [["", list]];
-    if (state.view === "roastery") groups = groupBy(list, "roastery").sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "ko"));
-    if (state.view === "country") {
-      const rank = c => { const i = COUNTRY_ORDER.indexOf(c); return i < 0 ? 99 : i; };
-      groups = groupBy(list, "country").sort((a, b) => rank(a[0]) - rank(b[0]));
-    }
-    el.innerHTML = groups.map(([k, v]) => {
-      const en = state.view === "roastery" && v[0].roasteryEn !== k ? v[0].roasteryEn : "";
-      return `<section class="group">${k ? `<h2>${esc(k === "블렌드" ? "여러 나라 블렌드" : k)} <small>${en ? esc(en) + " · " : ""}${v.length}종</small></h2>` : ""}
-        <div class="grid">${v.map(card).join("")}</div></section>`;
-    }).join("");
+    el.innerHTML = groups.map(g => `<section class="group">
+      ${g.title ? `<h2>${esc(g.title)} <small>${g.sub && g.sub !== g.title ? esc(g.sub) + " · " : ""}${g.items.length}종</small></h2>` : ""}
+      <div class="grid">${g.items.map(card).join("")}</div></section>`).join("");
   }
 
   function infoRows(b) {
@@ -313,69 +358,46 @@
     if (!d || !w) return "";
     return "1:" + Math.round(w / d);
   }
-  // 단계 글에서 그때까지 부은 물의 양을 읽는다. 물을 붓지 않는 단계는 0
-  function pours(steps) {
-    let sum = 0;
-    return steps.map(([, s]) => {
-      let m;
-      if ((m = /누적 (\d+)g/.exec(s)) || (m = /(\d+)g까지/.exec(s))) return sum = +m[1];
-      if ((m = /(\d+)g씩.*총 (\d+)회/.exec(s))) return sum = m[1] * m[2];
-      if ((m = /(\d+)g씩 (\d+)번/.exec(s))) return sum += m[1] * m[2];
-      if ((m = /(\d+)g/.exec(s))) return sum += +m[1];
-      return 0;
-    });
-  }
-  function recipeBlock(r, color) {
-    const spec = (rows) => rows.filter(s => s[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-    const steps = r.steps || [], got = pours(steps), total = Math.max(parseFloat(r.water) || 0, ...got) || 1;
-    const gear = [r.dripper, r.grinder].filter(Boolean).join(" · ");
-    const when = [r.date ? fmtDate(r.date) : "", r.label].filter(Boolean).join(" · ");
-    return `<div class="recipe"><h4>${esc(r.name)}${when ? ` <span>${esc(when)}</span>` : ""}</h4>
-      <dl class="spec">${spec([["원두", r.dose], ["물", r.water], ["온도", r.temp], ["비율", ratioOf(r)], ["총 시간", r.totalTime]])}</dl>
-      ${gear ? `<p class="muted">${esc(gear)}</p>` : ""}
-      <ol class="steps">${steps.map(([t, s], i) => `<li><b>${esc(t)}</b><span><i style="width:${got[i] / total * 100}%;background:${esc(color)}"></i><em>${esc(s)}</em></span></li>`).join("")}</ol></div>`;
-  }
 
-  function says(b) {
-    const list = [];
-    if (b.review) list.push(["", b.review]);
-    b._recipes.forEach(r => { if (r.review) list.push([[r.type, r.date ? fmtDate(r.date) : "", r.label].filter(Boolean).join(" · "), r.review]); });
-    if (list.length) return list.map(([k, v]) => `<p class="say">${k && list.length > 1 ? `<small>${esc(k)}</small>` : ""}${esc(v)}</p>`).join("");
-    return `<p class="muted" style="margin-top:12px">시음평 기록 전이에요.${b._layers.length ? " 색은 로스터리 컵노트를 바탕으로 골랐어요." : ""}</p>`;
+  function recipeBlock(r) {
+    const specs = [["드리퍼", r.dripper], ["그라인더", r.grinder], ["원두", r.dose], ["물 온도", r.temp], ["물", r.water], ["비율", ratioOf(r)], ["총 시간", r.totalTime]]
+      .filter(s => s[1]).map(([k, v]) => `<span>${k} <b>${esc(v)}</b></span>`).join("");
+    return `<div class="recipe">
+      <div class="recipe-top"><span class="tag ${r.type.toLowerCase()}">${r.type}</span><b>${esc(r.name)}</b>
+        ${r.date ? `<span class="tag plain">${fmtDate(r.date)}</span>` : ""}${r.label ? `<span class="tag plain">${esc(r.label)}</span>` : ""}</div>
+      <div class="recipe-specs">${specs}</div>
+      <table class="steps">${(r.steps || []).map(([t, s]) => `<tr><td>${esc(t)}</td><td>${esc(s)}</td></tr>`).join("")}</table>
+      ${r.review ? `<div class="review">${esc(r.review)}</div>` : ""}
+    </div>`;
   }
 
   const dlg = $("#detail");
   function show(b) {
-    const color = b._layers.length ? toneColor(b._layers[0]) : "#9a9394";
-    dlg.innerHTML = `<button class="d-back" type="button">← 목록으로</button>
-      <div class="d-grid">
-        <div class="tones">${b._layers.length
-          ? b._layers.map(l => `<div style="background:${esc(toneColor(l))};color:${inkOn(toneColor(l))}">${esc(l[1])}</div>`).join("")
-          : `<div class="blank">컵노트 기록 전</div>`}</div>
-        <div class="d-body">
-          <p class="muted">${esc(b.roastery)} · ${b.dates.map(fmtDate).join(", ")}</p>
-          <h2 id="dTitle">${esc(b.name)}</h2>
-          ${b.nameEn ? `<p class="muted">${esc(b.nameEn)}</p>` : ""}
-          ${says(b)}
-          ${b.notes && b.notes.length ? `<h3>컵노트</h3><p style="margin:0">${b.notes.map(esc).join(", ")}</p>` : ""}
-          <h3>내가 내린 레시피</h3>${b._recipes.map(r => recipeBlock(r, color)).join("")}
-          <h3>원두 정보</h3>${infoRows(b)}
-          ${b.blend ? `<p><b>구성</b><br>${b.blend.map(esc).join("<br>")}</p>` : ""}
-          ${b.description ? `<p>${esc(b.description)}</p>` : ""}
-          ${b.image ? `<h3>원두 사진</h3><img class="photo" src="${esc(b.image)}" alt="${esc(b.roastery)} ${esc(b.name)}" loading="lazy">
-          <p class="muted" style="margin-top:6px">사진: ${esc(b.imageCredit)}${b.imageSource ? ` · <a href="${esc(b.imageSource)}" target="_blank" rel="noopener">원본 페이지</a>` : ""}</p>` : ""}
-          <div class="share"><button class="btn" type="button" data-copy>이 원두 링크 복사</button></div>
+    const d = dlg;
+    d.innerHTML = `<div class="d-head">${thumb(b)}<button class="d-close" type="button" aria-label="닫기">×</button></div>
+      <div class="d-body">
+        <div class="card-roastery">${esc(b.roastery)} · ${b.dates.map(fmtDate).join(", ")} 기록</div>
+        <h2 id="dTitle">${esc(b.name)}</h2>
+        ${b.nameEn ? `<div class="d-en">${esc(b.nameEn)}</div>` : ""}
+        ${notesOf(b).length ? `<div class="d-sec"><h3>${b.notes && b.notes.length ? "컵노트" : "마시며 느낀 맛"}</h3><div class="notes-chips">${notesOf(b).map(n => `<span>${noteColor(n) ? `<i style="background:${noteColor(n)}"></i>` : ""}${esc(n)}</span>`).join("")}</div></div>` : ""}
+        <div class="d-sec"><h3>원두 정보</h3>${infoRows(b)}
+          ${b.blend ? `<p style="margin:10px 0 0;font-size:15px"><b>구성</b><br>${b.blend.map(esc).join("<br>")}</p>` : ""}
+          ${b.description ? `<p style="margin:10px 0 0;font-size:15px">${esc(b.description)}</p>` : ""}
         </div>
-      </div>
-      ${b.reels && b.reels.length ? `<div class="reels">${b.reels.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)} 릴스 보기</a>`).join("")}</div>` : ""}`;
-    $(".d-back", dlg).onclick = leave;
-    $("[data-copy]", dlg).onclick = (e) => {
-      const url = location.origin + location.pathname + "#" + b.id;
+        <div class="d-sec"><h3>내가 내린 레시피</h3>${b._recipes.map(recipeBlock).join("")}</div>
+        ${b.review ? `<div class="d-sec"><h3>마셔 본 느낌</h3><div class="review">${esc(b.review)}</div></div>` : ""}
+        ${b.reels && b.reels.length ? `<div class="d-sec"><h3>릴스로 보기</h3><div class="reels">${b.reels.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">▶ ${esc(r.label)} 릴스</a>`).join("")}</div></div>` : ""}
+        <div class="share"><button type="button" data-copy>이 원두 링크 복사</button></div>
+        ${b.imageCredit ? `<p class="credit">사진: ${esc(b.imageCredit)}${b.imageSource ? ` · <a href="${esc(b.imageSource)}" target="_blank" rel="noopener">원본 페이지</a>` : ""}</p>` : ""}
+      </div>`;
+    $(".d-close", d).onclick = leave;
+    $("[data-copy]", d).onclick = (e) => {
+      const url = location.href.split("#")[0] + "#" + b.id;
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
         () => { e.target.textContent = "복사했어요"; }, () => { prompt("링크를 복사하세요", url); });
     };
-    if (!dlg.open) dlg.showModal();
-    dlg.scrollTop = 0;
+    if (!d.open) d.showModal();
+    d.scrollTop = 0;
   }
 
   // 주소와 화면 맞추기: 원두를 열면 방문 기록을 하나 남겨, 뒤로 가기가 목록으로 돌아오게 한다
@@ -398,39 +420,30 @@
     const t = e.target.closest("button");
     if (!t) return;
     const d = t.dataset;
-    if (d.id) openBean(d.id);
-    else if (d.view) { state.view = d.view; render(); fold(); }
-    else if (d.type) { state.type = d.type; render(); fold(); }
-    else if (d.tone) {
-      state.tone = d.tone; render();
-      const top = $(".toolbar").offsetTop;
-      if (scrollY > top) scrollTo(0, top);
-    }
-    else if ("reset" in d) { Object.assign(state, { type: "all", tone: "all", q: "" }); $("#q").value = ""; render(); }
+    if (d.id) return openBean(d.id);
+    if (d.view) state.view = d.view;
+    else if (d.type) state.type = state.type === d.type ? "all" : d.type; // 한 번 더 누르면 풀린다
+    else if ("reset" in d) { state.type = "all"; state.q = ""; $("#q").value = ""; fold(false); }
+    else return;
+    render(); toTop();
   });
-  $("#mode").onclick = () => {
-    state.photo = !state.photo;
-    try { localStorage.setItem("beanMode", state.photo ? "photo" : "color"); } catch (e) {}
-    render();
-  };
-  // 휴대폰에서는 고르고 나면 검색·정렬 창을 접어 목록을 가리지 않게 한다
-  function fold(open = false) {
-    $("#panel").classList.toggle("open", open);
-    $("#find").setAttribute("aria-expanded", open);
+  // 목록을 내려 보다가 조건을 바꾸면 바뀐 목록의 처음부터 보여 준다
+  function toTop() {
+    const top = $("header.site").offsetHeight;
+    if (scrollY > top) scrollTo(0, top);
   }
-  $("#find").onclick = () => fold(!$("#panel").classList.contains("open"));
-  $("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.target.blur(); fold(); } });
-  $("#q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+  // 휴대폰에서는 돋보기를 눌러야 검색 칸이 열린다
+  function fold(open) { $("#searchBox").classList.toggle("open", open); $("#find").setAttribute("aria-expanded", open); }
+  $("#find").onclick = () => { const open = !$("#searchBox").classList.contains("open"); fold(open); if (open) $("#q").focus(); };
+  $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.target.blur(); fold(false); } });
+  $("#q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); toTop(); });
 
   // 머리글
   document.title = SITE.title;
   $("#siteTitle").textContent = SITE.title;
-  $("#intro").textContent = `직접 내려 마신 원두 ${BEANS.length}종을, 떠오른 색으로 남긴 기록`;
-  $$("[data-ig]").forEach(a => { a.href = SITE.instagram; });
-  $("#strip").innerHTML = byDate.map(b => `<button type="button" tabindex="-1" data-id="${esc(b.id)}" title="${esc(b.name)}">${layers(b)}</button>`).join("");
-  $("#chips").innerHTML = `<button class="btn" type="button" data-tone="all">전체</button>` + Object.entries(TONES)
-    .filter(([k]) => BEANS.some(b => b._layers.some(l => l[0] === k)))
-    .map(([k, v]) => `<button class="btn" type="button" data-tone="${k}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join("");
+  $("#footIg").href = SITE.instagram;
+  const roasteries = new Set(BEANS.map(b => b.roastery)).size;
+  $("#stats").innerHTML = `로스터리 ${roasteries}곳의 원두 ${BEANS.length}종, <a href="${SITE.instagram}" target="_blank" rel="noopener">${esc(SITE.instagramId)}</a>`;
 
   render();
   // 공유 링크로 바로 들어온 경우에도 뒤로 가기는 목록으로
