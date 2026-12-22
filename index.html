@@ -224,7 +224,7 @@
 <footer>
   <div class="wrap">
     <p>개인 기록용 비상업 페이지입니다. 원두 정보는 원두 카드와 로스터리 소개를 기준으로 적었고, 시기에 따라 판매 여부·구성이 바뀔 수 있어요.</p>
-    <p>이름 옆 색 막대는 컵노트를 색으로 옮긴 것이에요. 적힌 순서대로 위에서 아래로 이어져요.</p>
+    <p>이름 옆 색 막대는 컵노트를 색으로 옮긴 것이에요. 적힌 순서대로 위에서 아래로 이어져요. 컵노트가 없는 원두는 마실 때 떠오른 색을 넣었어요.</p>
     <p>원두 사진의 저작권은 각 로스터리에 있으며, 사진마다 출처를 표기했어요. 사진 사용을 원치 않으시면 <a id="footIg" href="#">인스타그램 DM</a>으로 알려 주세요. 바로 내리겠습니다.</p>
   </div>
 </footer>
@@ -253,8 +253,8 @@
   const noteColor = n => (NOTE_COLORS.find(([re]) => re.test(n)) || [])[1];
   // 로스터리 컵노트가 없으면 시음 때 적은 맛을 쓴다
   const notesOf = b => b.notes && b.notes.length ? b.notes : (b.layers || []).map(l => l[1]);
-  function toneBar(notes) {
-    const c = notes.map(noteColor).filter(Boolean);
+  function toneBar(notes, tones) {
+    const c = tones || notes.map(noteColor).filter(Boolean); // tones: 컵노트가 없을 때 직접 고른 색
     return `<span class="tone"${c.length ? ` style="background:linear-gradient(${[c[0], ...c, c[c.length - 1]].join(",")})"` : ""}></span>`;
   }
 
@@ -295,7 +295,7 @@
     const notes = notesOf(b).slice(0, 4);
     return `<button class="card" type="button" data-id="${esc(b.id)}">
       ${thumb(b)}
-      <div class="card-body">${toneBar(notes)}<div class="card-text">
+      <div class="card-body">${toneBar(notes, b.tones)}<div class="card-text">
         <div class="card-roastery">${esc(b.roastery)}</div>
         <div class="card-name">${esc(b.name)}</div>
         ${notes.length ? `<div class="notes-line">${esc(notes.join(", "))}</div>` : ""}

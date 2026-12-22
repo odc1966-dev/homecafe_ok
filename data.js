@@ -536,6 +536,7 @@ const BEANS = [
   },
   {
     id: "comill-tealike2party",
+    tones: ["#f08cb4", "#cdb4ea"], // 컵노트 없이 직접 고른 색: 분홍, 연보라
     image: "images/comill-tealike2party.jpg",
     imageCredit: "코밀 커피 공식 인스타그램 (@comillcoffee)",
     imageSource: "https://www.instagram.com/comillcoffee/p/DeaxdIbmFVZ/",
@@ -579,6 +580,7 @@ const BEANS = [
   },
   {
     id: "sandstone-elrenacer-decaf",
+    tones: ["#f08cb4", "#cdb4ea"], // 컵노트 없이 직접 고른 색: 분홍, 연보라
     image: "images/sandstone-elrenacer-decaf.jpg",
     imageCredit: "직접 촬영 영상 캡처 (@homecafe_ok)",
     roastery: "샌드스톤 커피 랩",
